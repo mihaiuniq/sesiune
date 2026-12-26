@@ -1,0 +1,1475 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sesiunea de iarnă 2027</title>
+<meta name="description" content="Pregătirea pentru examenele din sesiunea de iarnă 2027.">
+<meta name="theme-color" content="#eff2f6">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%232546b0'/%3E%3Cpath d='M8 17l5 5L24 10' fill='none' stroke='%23fff' stroke-width='4'/%3E%3C/svg%3E">
+
+<script>
+/* ============================================================
+   DATELE INIȚIALE. Aici modifici materii, date, capitole.
+
+   - Se încarcă DOAR la prima deschidere. După aceea contează ce
+     ai salvat în browser. Ca să încarci din nou obiectul acesta:
+     secțiunea „Datele mele” > „Reia datele inițiale”.
+   - Datele se scriu "AAAA-LL-ZZ", orele "HH:MM".
+   - Evaluare cu zi cunoscută: data: "2027-01-18".
+     Evaluare fără zi: lași „data” deoparte și pui deLa / panaLa.
+   - tip: "capitol" = 3 bife, tip: "task" = o singură bifă.
+   - culoare: turcoaz, ocru, violet, magenta, rosu, verde, gri.
+   ============================================================ */
+const DATE_INITIALE = {
+  calendar: { deLa: "2027-01-04", panaLa: "2027-02-14" },
+
+  saptamani: [
+    { nume: "Săptămâna 13", deLa: "2027-01-04", panaLa: "2027-01-10" },
+    { nume: "Săptămâna 14", deLa: "2027-01-11", panaLa: "2027-01-17" }
+  ],
+
+  linkuri: [
+    { titlu: "Orar examene", url: "https://edu.info.uaic.ro/orar-examene/" }
+  ],
+
+  materii: [
+    {
+      id: "sd", nume: "Structuri de date", cod: "SD", culoare: "turcoaz",
+      linkuri: [{ titlu: "Pagina cursului SD", url: "https://edu.info.uaic.ro/structuri-de-date/" }],
+      evaluari: [
+        { id: "sd-test", nume: "Test SD", perioada: "săptămâna 14", deLa: "2027-01-11", panaLa: "2027-01-17", confirmat: false },
+        { id: "sd-examen", nume: "Examen SD", data: "2027-01-25", oraStart: "08:00", oraEnd: "12:00", sali: "C112, C2", confirmat: true }
+      ],
+      grupuri: [
+        { nume: "Capitole", tip: "capitol", taskuri: [
+          "Algoritmi și limbaj algoritmic",
+          "Analiza eficienței",
+          "Eficiența algoritmilor recursivi",
+          "Liste, stive, cozi",
+          "Arbori",
+          "Cozi cu priorități și max-heap",
+          { text: "Grafuri și digrafuri", eticheta: "după parțial" },
+          { text: "Sortare", eticheta: "după parțial" },
+          { text: "Căutare", eticheta: "după parțial" },
+          { text: "Arbori de căutare I", eticheta: "după parțial" },
+          { text: "Arbori de căutare II", eticheta: "după parțial" },
+          { text: "Tabele de dispersie", eticheta: "după parțial" }
+        ] }
+      ]
+    },
+    {
+      id: "acso", nume: "Arhitectura calculatoarelor și sisteme de operare", cod: "ACSO", culoare: "ocru",
+      linkuri: [{ titlu: "Pagina cursului ACSO", url: "https://edu.info.uaic.ro/arhitectura-calculatoarelor-si-sisteme-de-operare/" }],
+      evaluari: [
+        { id: "acso-test", nume: "Test practic ACSO, assembler", perioada: "săptămâna 14", deLa: "2027-01-11", panaLa: "2027-01-17", confirmat: false },
+        { id: "acso-examen", nume: "Examen ACSO", data: "2027-01-27", oraStart: "08:00", oraEnd: "12:00", sali: "C112, C2, C309", confirmat: true }
+      ],
+      grupuri: [
+        { nume: "Assembler x86", tip: "capitol", evaluare: "acso-test", taskuri: [
+          "Introducere",
+          "Instrucțiuni aritmetice și logice",
+          "Salturi și structuri de control",
+          "Stivă și apeluri de funcții",
+          "Tablouri, pointeri, structuri",
+          "Virgulă mobilă"
+        ] },
+        { nume: "Teorie", tip: "capitol", evaluare: "acso-examen", taskuri: [
+          "Sistem de operare și apeluri de sistem",
+          "Segmentare",
+          "Paginare",
+          "Procese și comunicare între procese",
+          "Crearea și rularea programelor",
+          "Optimizare"
+        ] }
+      ]
+    },
+    {
+      id: "ip", nume: "Introducere în programare", cod: "IP", culoare: "violet",
+      linkuri: [{ titlu: "Pagina cursului IP", url: "https://edu.info.uaic.ro/introducere-programare/ia/" }],
+      evaluari: [
+        { id: "ip-test", nume: "Test Python la IP", puncte: 10, perioada: "săptămâna 14", deLa: "2027-01-11", panaLa: "2027-01-17", confirmat: false },
+        /* Începutul săptămânii 9 nu e cunoscut, de aceea lipsește „deLa”. */
+        { id: "ip-proiect", nume: "Prezentare proiect IP", puncte: 45, perioada: "săptămânile 9–14", panaLa: "2027-01-17", confirmat: false }
+      ],
+      grupuri: [
+        { nume: "Test Python", tip: "capitol", evaluare: "ip-test", taskuri: [
+          "Bazele Python",
+          "Liste, tupluri, seturi, dicționare",
+          "Fișiere și module",
+          "Tkinter"
+        ] },
+        { nume: "Proiect „Encrypted folder”", descriere: "Python, echipă de 2", tip: "task", evaluare: "ip-proiect", taskuri: [
+          "Criptarea unui folder întreg",
+          "Listarea folderului criptat",
+          "Adăugarea de fișiere noi",
+          "Decriptare",
+          "Versiune CLI cu encrypt, decrypt și ls",
+          "Interfață Tkinter",
+          "Testare pe mai multe tipuri de fișiere",
+          "Commit-uri marcate AI sau manual",
+          "Conversațiile cu AI salvate",
+          "Pot explica fiecare funcție",
+          "Demo repetat",
+          "Întrebări posibile pregătite"
+        ] }
+      ]
+    },
+    {
+      id: "logica", nume: "Logică", cod: "Logică", culoare: "magenta",
+      evaluari: [
+        { id: "logica-examen", nume: "Examen Logică", data: "2027-01-18", oraStart: "08:00", oraEnd: "12:00", sali: "C112, C2, C309", confirmat: true }
+      ],
+      grupuri: [
+        { nume: "Capitole", tip: "capitol", taskuri: [] },
+        { nume: "Pregătire", tip: "task", taskuri: [
+          "Recitit cursurile",
+          "Refăcut seminarele",
+          "Rezolvat un subiect din anii trecuți contra cronometru"
+        ] }
+      ]
+    },
+    {
+      id: "mate", nume: "Matematică, calcul diferențial și integral", cod: "Mate", culoare: "rosu",
+      evaluari: [
+        { id: "mate-examen", nume: "Examen Matematică", data: "2027-01-20", oraStart: "11:00", oraEnd: "15:00", sali: "C112, C2, C308, C309", confirmat: true }
+      ],
+      grupuri: [
+        { nume: "Capitole", tip: "capitol", taskuri: [] },
+        { nume: "Pregătire", tip: "task", taskuri: [
+          "Recitit cursurile",
+          "Refăcut seminarele",
+          "Rezolvat un subiect din anii trecuți contra cronometru"
+        ] }
+      ]
+    },
+    {
+      id: "sport", nume: "Educație fizică", cod: "Sport", culoare: "verde",
+      evaluari: [
+        { id: "sport-evaluare", nume: "Educație fizică", data: "2027-01-28", oraStart: "16:00", oraEnd: "18:00", confirmat: true }
+      ],
+      grupuri: [{ nume: "Pregătire", tip: "task", taskuri: [] }]
+    },
+    {
+      id: "psiho", nume: "Psihologia educației", cod: "Psiho", culoare: "gri", facultativ: true, ascuns: true,
+      evaluari: [
+        { id: "psiho-evaluare", nume: "Psihologia educației", data: "2027-01-29", oraStart: "16:00", oraEnd: "18:00", sali: "C112", confirmat: true }
+      ],
+      grupuri: [{ nume: "Pregătire", tip: "task", taskuri: [] }]
+    }
+  ],
+
+  restante: [
+    { id: "r-etica", nume: "Restanță Etică și integritate academică", cod: "Etică", culoare: "gri", data: "2027-02-08", oraStart: "08:00", oraEnd: "10:00", confirmat: true },
+    { id: "r-sd", nume: "Restanță SD", cod: "SD", culoare: "turcoaz", materie: "sd", data: "2027-02-09", oraStart: "08:00", oraEnd: "10:00", confirmat: true },
+    { id: "r-mate", nume: "Restanță Matematică", cod: "Mate", culoare: "rosu", materie: "mate", data: "2027-02-10", oraStart: "10:00", oraEnd: "12:00", confirmat: true },
+    { id: "r-acso", nume: "Restanță ACSO", cod: "ACSO", culoare: "ocru", materie: "acso", data: "2027-02-11", oraStart: "11:00", oraEnd: "13:00", confirmat: true },
+    { id: "r-logica", nume: "Restanță Logică", cod: "Logică", culoare: "magenta", materie: "logica", data: "2027-02-12", oraStart: "08:00", oraEnd: "10:00", confirmat: true }
+  ],
+
+  /* Mini-calculatorul apare în cardul materiei de mai jos. */
+  punctaj: {
+    materie: "ip",
+    probe: [
+      { id: "seminar", nume: "Seminar", maxim: 10 },
+      { id: "practic", nume: "Test practic C++", maxim: 45 },
+      { id: "proiect", nume: "Proiect", maxim: 45 },
+      { id: "python", nume: "Test Python", maxim: 10 }
+    ],
+    praguri: [
+      { puncte: 45, nota: 5 }, { puncte: 51, nota: 6 }, { puncte: 61, nota: 7 },
+      { puncte: 71, nota: 8 }, { puncte: 81, nota: 9 }, { puncte: 91, nota: 10 }
+    ]
+  }
+};
+/* ================= SFÂRȘITUL DATELOR INIȚIALE ================= */
+
+/* Tema se aplică înainte de prima afișare, ca pagina să nu clipească. */
+(function () {
+  let tema = null;
+  try { tema = JSON.parse(localStorage.getItem("sesiune-fii-2027-aspect") || "{}").tema; } catch (e) {}
+  if (tema !== "luminos" && tema !== "intunecat") {
+    tema = matchMedia("(prefers-color-scheme: dark)").matches ? "intunecat" : "luminos";
+  }
+  document.documentElement.dataset.tema = tema;
+})();
+</script>
+
+<style>
+:root {
+  color-scheme: light;
+  --fundal: #eff2f6;
+  --hartie: #ffffff;
+  --text: #17202e;
+  --text-slab: #51607a;
+  --linie: #d3dbe6;
+  --contur: #76849b;
+  --cerneala: #2546b0;
+  --pe-cerneala: #ffffff;
+  --eroare: #a3271c;
+  --anunt: #17202e;
+  --pe-anunt: #ffffff;
+  --anunt-actiune: #b9c9ff;
+  --font: "Segoe UI Variable Text", "Segoe UI", system-ui, -apple-system, Roboto, "Noto Sans", sans-serif;
+  --font-titlu: "Segoe UI Variable Display", "Segoe UI", system-ui, -apple-system, Roboto, "Noto Sans", sans-serif;
+}
+:root[data-tema="intunecat"] {
+  color-scheme: dark;
+  --fundal: #141a25;
+  --hartie: #1d2533;
+  --text: #e7ecf5;
+  --text-slab: #a7b3c8;
+  --linie: #344056;
+  --contur: #8391aa;
+  --cerneala: #aabdff;
+  --pe-cerneala: #111a33;
+  --eroare: #ffb0a6;
+  --anunt: #e7ecf5;
+  --pe-anunt: #17202e;
+  --anunt-actiune: #2546b0;
+}
+
+/* Culorile materiilor: --c pentru text și umplere, --ct pentru fundal. */
+[data-culoare="turcoaz"] { --c: #0a655e; --ct: #d9eeeb; }
+[data-culoare="ocru"]    { --c: #754700; --ct: #f7e7c8; }
+[data-culoare="violet"]  { --c: #5a3aa6; --ct: #e8e1f8; }
+[data-culoare="magenta"] { --c: #8f2c6b; --ct: #f6deec; }
+[data-culoare="rosu"]    { --c: #9c3027; --ct: #f9e0dd; }
+[data-culoare="verde"]   { --c: #38671c; --ct: #e1efd6; }
+[data-culoare="gri"]     { --c: #48566b; --ct: #e2e7ee; }
+[data-tema="intunecat"] [data-culoare="turcoaz"] { --c: #82d5ca; --ct: #17393a; }
+[data-tema="intunecat"] [data-culoare="ocru"]    { --c: #efc378; --ct: #3e311a; }
+[data-tema="intunecat"] [data-culoare="violet"]  { --c: #c7b6f7; --ct: #322a55; }
+[data-tema="intunecat"] [data-culoare="magenta"] { --c: #f0a9d2; --ct: #45263b; }
+[data-tema="intunecat"] [data-culoare="rosu"]    { --c: #f6ada3; --ct: #48292b; }
+[data-tema="intunecat"] [data-culoare="verde"]   { --c: #add68d; --ct: #283b20; }
+[data-tema="intunecat"] [data-culoare="gri"]     { --c: #bcc6d6; --ct: #303a4c; }
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; scroll-padding-top: 4.5rem; }
+body {
+  margin: 0;
+  background: var(--fundal);
+  color: var(--text);
+  font: 400 1rem/1.5 var(--font);
+  overflow-wrap: break-word;
+}
+h1, h2, h3, h4, p, ul, ol, fieldset { margin: 0; padding: 0; }
+ul, ol { list-style: none; }
+fieldset { border: 0; min-width: 0; }
+a { color: var(--cerneala); text-underline-offset: 0.18em; }
+button, input, select, textarea { font: inherit; color: inherit; }
+:focus-visible { outline: 3px solid var(--cerneala); outline-offset: 2px; border-radius: 4px; }
+.doar-cititor {
+  position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden;
+  clip-path: inset(50%); white-space: nowrap;
+}
+
+/* Bara de sus */
+.salt { position: absolute; left: 1rem; top: -5rem; z-index: 30; background: var(--hartie); padding: 0.75rem 1rem; }
+.salt:focus { top: 0.5rem; }
+.bara { position: sticky; top: 0; z-index: 20; background: var(--fundal); border-bottom: 1px solid var(--linie); }
+.bara-continut { max-width: 72rem; margin: 0 auto; padding: 0.25rem 1rem; display: flex; align-items: center; gap: 0.25rem; }
+.bara-titlu { display: none; font-weight: 600; margin-right: auto; }
+.bara nav { display: flex; margin-right: auto; margin-left: -0.6rem; }
+.bara nav a {
+  display: inline-flex; align-items: center; min-height: 2.75rem; min-width: 2.75rem; justify-content: center;
+  padding: 0 0.6rem; color: var(--text); text-decoration: none;
+}
+.bara nav a:hover { text-decoration: underline; }
+
+.pagina { max-width: 72rem; margin: 0 auto; padding: 0 1rem 13rem; }
+section { scroll-margin-top: 4.5rem; }
+h2 { font: 650 1.5rem/1.25 var(--font-titlu); letter-spacing: -0.01em; }
+.sub-titlu { color: var(--text-slab); margin-top: 0.25rem; max-width: 62ch; }
+
+/* Butoane și câmpuri */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 0.4rem;
+  min-height: 2.75rem; min-width: 2.75rem; padding: 0.4rem 0.9rem;
+  border: 1px solid var(--contur); border-radius: 6px; background: transparent; cursor: pointer;
+}
+.btn:hover { border-color: var(--text); }
+.btn[aria-pressed="true"] { border-color: var(--cerneala); box-shadow: inset 0 0 0 1px var(--cerneala); font-weight: 600; }
+.btn:disabled { opacity: 0.45; cursor: default; border-color: var(--linie); }
+.btn-plin { background: var(--cerneala); border-color: var(--cerneala); color: var(--pe-cerneala); font-weight: 600; }
+.btn-plin:hover { border-color: var(--text); }
+.btn-simplu { border-color: transparent; color: var(--cerneala); padding-inline: 0.5rem; }
+.btn-simplu:hover { border-color: var(--linie); }
+.btn-sterge { color: var(--eroare); }
+.actiuni { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+
+input[type="checkbox"], input[type="radio"] {
+  width: 1.375rem; height: 1.375rem; margin: 0; flex: none; accent-color: var(--c, var(--cerneala)); cursor: pointer;
+}
+input[type="text"], input[type="url"], input[type="date"], input[type="time"], select, textarea {
+  width: 100%; min-width: 0; min-height: 2.75rem; padding: 0.5rem 0.65rem;
+  background: var(--hartie); border: 1px solid var(--contur); border-radius: 6px;
+}
+textarea { line-height: 1.5; resize: vertical; display: block; }
+.camp { display: grid; gap: 0.25rem; align-content: start; }
+.camp > span { font-weight: 600; font-size: 0.9375rem; }
+.ajutor { color: var(--text-slab); font-size: 0.9375rem; }
+.eroare { color: var(--eroare); font-weight: 600; }
+.formular > .eroare:empty { display: none; }
+.formular { display: grid; gap: 0.9rem; padding: 1rem; border: 1px solid var(--contur); border-radius: 6px; background: var(--fundal); }
+.doua { display: grid; gap: 0.9rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 9.5rem), 1fr)); }
+.optiune { display: flex; align-items: center; gap: 0.65rem; min-height: 2.75rem; cursor: pointer; }
+
+/* Etichete */
+.cod {
+  display: inline-block; flex: none; padding: 0.05rem 0.5rem; border-radius: 3px;
+  background: var(--ct); color: var(--c); font-weight: 650; font-size: 0.9375rem;
+}
+.eticheta {
+  display: inline-block; padding: 0 0.4rem; border: 1px solid var(--contur); border-radius: 3px;
+  font-size: 0.8125rem; line-height: 1.45; color: var(--text-slab); white-space: nowrap; font-weight: 400;
+}
+.eticheta-neconfirmat { border-style: dashed; color: var(--text); }
+.eticheta-greu { border-color: var(--text); color: var(--text); font-weight: 650; }
+
+/* Următoarea evaluare */
+.urmatoarea { padding: 2rem 0 2.25rem; display: grid; gap: 2rem; }
+h1 {
+  font: 650 clamp(1.875rem, 1.35rem + 2.4vw, 2.875rem)/1.12 var(--font-titlu);
+  letter-spacing: -0.02em; max-width: 21ch; text-wrap: balance;
+}
+.urm-cand { margin-top: 0.75rem; font-size: 1.125rem; }
+.urm-lista { margin-top: 0.5rem; }
+.urm-lista li { display: flex; flex-wrap: wrap; align-items: center; column-gap: 0.6rem; min-height: 2.75rem; }
+.urm-lista a { display: inline-flex; align-items: center; min-height: 2.75rem; color: var(--text); font-weight: 600; }
+.urm-fixa { margin-top: 0.75rem; color: var(--text-slab); max-width: 60ch; }
+.total-text { display: flex; justify-content: space-between; gap: 1rem; font-weight: 600; margin-bottom: 0.6rem; }
+.patratele { display: flex; flex-wrap: wrap; gap: 4px; }
+.patratele i { width: 13px; height: 13px; background: var(--ct); border: 1px solid color-mix(in srgb, var(--c) 45%, transparent); }
+.patratele i.plin { background: var(--c); border-color: var(--c); }
+
+/* Azi */
+.coloane { display: grid; gap: 3rem; }
+.principal { display: grid; gap: 3rem; min-width: 0; align-content: start; }
+.azi-lista { margin-top: 1rem; background: var(--hartie); border-radius: 10px; padding: 0 1rem; }
+.azi-lista > li { display: grid; grid-template-columns: 1fr; padding: 0.6rem 0; }
+.azi-lista > li + li { border-top: 1px solid var(--linie); }
+.azi-bifa { display: grid; grid-template-columns: 1.375rem 1fr; gap: 0.85rem; align-items: start; min-height: 2.75rem; padding: 0.5rem 0; cursor: pointer; }
+.azi-bifa input { margin-top: 0.1rem; }
+.azi-nume { font-weight: 600; }
+.azi-detalii { display: flex; flex-wrap: wrap; align-items: center; gap: 0.2rem 0.5rem; color: var(--text-slab); font-size: 0.9375rem; margin-top: 0.2rem; }
+.azi-lista .actiuni { padding-left: 1.7rem; gap: 0.25rem; }
+.azi-gata .azi-nume { text-decoration: line-through; font-weight: 400; color: var(--text-slab); }
+.azi-nota { margin-top: 0.75rem; display: flex; flex-wrap: wrap; align-items: center; gap: 0.25rem 0.75rem; color: var(--text-slab); }
+.gol { padding: 1rem 0; color: var(--text-slab); }
+.azi-lista-goala { margin-top: 1rem; }
+
+/* Materii */
+.unelte { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 0.75rem; margin: 1rem 0; }
+.filtre { display: flex; border: 1px solid var(--contur); border-radius: 6px; overflow: clip; }
+.filtre label { position: relative; display: flex; align-items: center; min-height: 2.75rem; padding: 0 0.85rem; cursor: pointer; }
+.filtre label + label { border-left: 1px solid var(--contur); }
+.filtre input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; }
+.filtre label:has(:checked) { background: var(--cerneala); color: var(--pe-cerneala); font-weight: 600; }
+.filtre label:has(:focus-visible) { box-shadow: inset 0 0 0 3px var(--cerneala), inset 0 0 0 5px var(--hartie); }
+.materii { display: grid; gap: 1.25rem; }
+.materie { background: var(--hartie); border-radius: 10px; padding: 1.1rem 1rem 0.5rem; scroll-margin-top: 4.5rem; }
+.materie-cap { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.35rem 0.6rem; }
+.materie h3 { font: 650 1.1875rem/1.3 var(--font-titlu); }
+.materie-cap .btn { margin-left: auto; }
+
+.evaluari { margin-top: 0.5rem; }
+.evaluare { display: grid; grid-template-columns: 1fr auto; gap: 0.1rem 1rem; padding: 0.65rem 0; align-items: start; }
+.evaluari > li + li { border-top: 1px solid var(--linie); }
+.ev-nume { font-weight: 600; display: flex; flex-wrap: wrap; align-items: center; gap: 0.2rem 0.5rem; }
+.ev-zile { text-align: right; font-weight: 600; max-width: 9.5rem; }
+.ev-info { color: var(--text-slab); align-self: center; }
+.ev-info strong { color: var(--text); font-weight: 400; }
+.evaluare > .btn { justify-self: end; margin-right: -0.5rem; }
+.ev-incheiata .ev-nume, .ev-incheiata .ev-zile { font-weight: 400; color: var(--text-slab); }
+.evaluari > li > .formular { margin: 0.75rem 0; }
+
+.progres { margin: 0.6rem 0 0.5rem; }
+.progres-text { display: flex; justify-content: space-between; gap: 1rem; font-size: 0.9375rem; color: var(--text-slab); margin-bottom: 0.3rem; }
+.progres-bara { height: 10px; background: var(--ct); border: 1px solid color-mix(in srgb, var(--c) 45%, transparent); }
+.progres-bara > div { height: 100%; background: var(--c); }
+
+details.sertar { border-top: 1px solid var(--linie); }
+details.sertar > summary {
+  display: flex; align-items: center; gap: 0.6rem; min-height: 3rem; cursor: pointer; list-style: none; font-weight: 600;
+}
+details.sertar > summary::-webkit-details-marker { display: none; }
+details.sertar > summary::before {
+  content: ""; width: 0.5rem; height: 0.5rem; flex: none; margin: 0 0.2rem;
+  border-right: 2px solid var(--text-slab); border-bottom: 2px solid var(--text-slab); transform: rotate(-45deg);
+}
+details.sertar[open] > summary::before { transform: rotate(45deg) translate(-2px, -2px); }
+details.sertar > summary .rezumat { margin-left: auto; font-weight: 400; color: var(--text-slab); text-align: right; }
+.sertar-continut { padding: 0.25rem 0 1rem; }
+
+.grup + .grup { margin-top: 1.5rem; }
+.grup-cap { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 0 1rem; padding-bottom: 0.25rem; }
+.grup h4 { font: 650 1rem/1.4 var(--font); }
+.task { border-top: 1px solid var(--linie); padding: 0.4rem 0; }
+.task-rand { display: grid; grid-template-columns: 1fr 2.75rem; grid-template-areas: "nume mai" "bife bife"; column-gap: 0.5rem; align-items: center; }
+.task-nume { grid-area: nume; display: flex; flex-wrap: wrap; align-items: center; gap: 0.15rem 0.5rem; min-height: 2.75rem; }
+.task-simplu .task-rand { grid-template-areas: "nume mai"; }
+.task-simplu label.task-nume { flex-wrap: nowrap; gap: 0.75rem; cursor: pointer; padding: 0.35rem 0; }
+.task-simplu label.task-nume > span { display: flex; flex-wrap: wrap; align-items: center; gap: 0.15rem 0.5rem; }
+.task-gata .task-text { color: var(--text-slab); text-decoration: line-through; }
+.bife { grid-area: bife; display: flex; flex-wrap: wrap; gap: 0 1.1rem; }
+.bife label { display: inline-flex; align-items: center; gap: 0.45rem; min-height: 2.75rem; cursor: pointer; font-size: 0.9375rem; }
+.mai { grid-area: mai; padding: 0; border-color: transparent; font-weight: 700; font-size: 1.25rem; line-height: 1; }
+.mai[aria-expanded="true"] { border-color: var(--contur); }
+.task > .actiuni { padding: 0.35rem 0 0.6rem; }
+.task > .formular { margin: 0.4rem 0; }
+.grup > .btn, .grup > .formular { margin-top: 0.5rem; }
+
+.linkuri li { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; }
+.linkuri a { display: inline-flex; align-items: center; min-height: 2.75rem; min-width: 0; overflow-wrap: anywhere; }
+.notite { display: grid; gap: 1rem; }
+
+.puncte { display: grid; gap: 0.9rem; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: end; }
+.puncte .eroare { font-size: 0.875rem; }
+.rezultat { margin-top: 1rem; display: grid; gap: 0.25rem; }
+.rezultat-principal { font: 650 1.1875rem/1.35 var(--font-titlu); }
+.ascunse { margin-top: 1rem; display: flex; flex-wrap: wrap; align-items: center; gap: 0.25rem 0.75rem; color: var(--text-slab); }
+
+.restante { background: var(--hartie); border-radius: 10px; padding: 0 1rem; }
+.restante > details.sertar { border-top: 0; }
+.restante > details > summary { min-height: 3.5rem; }
+.restante h2 { font-size: 1.1875rem; }
+.restante .optiune { grid-column: 1 / -1; }
+
+/* Calendar */
+.cal-cap { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0 1rem; }
+.cal-cap a { display: inline-flex; align-items: center; min-height: 2.75rem; }
+.cal-zile, .cal-bare { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); }
+.cal-antet { color: var(--text-slab); font-size: 0.875rem; text-align: center; padding: 0.25rem 0; }
+.cal-tabel { border: 1px solid var(--linie); background: var(--hartie); }
+.cal-sapt + .cal-sapt { border-top: 1px solid var(--linie); }
+.cal-sapt-nume { font-size: 0.8125rem; color: var(--text-slab); padding: 0.3rem 0.45rem 0; }
+.cal-zi { min-height: 3.25rem; position: relative; }
+.cal-zi + .cal-zi { border-left: 1px solid var(--linie); }
+.cal-casuta {
+  display: flex; flex-direction: column; align-items: center; gap: 0.15rem; width: 100%; height: 100%; min-height: 3.25rem;
+  padding: 0.25rem 0; background: none; border: 0; font-size: 0.875rem; line-height: 1.3;
+}
+button.cal-casuta { cursor: pointer; }
+button.cal-casuta:hover .cal-nr { text-decoration: underline; }
+button.cal-casuta[aria-expanded="true"] { box-shadow: inset 0 0 0 2px var(--text); }
+button.cal-casuta:focus-visible { outline-offset: -3px; }
+.cal-nr { white-space: nowrap; }
+.cal-trecut .cal-nr { color: var(--text-slab); }
+.cal-azi .cal-nr { background: var(--cerneala); color: var(--pe-cerneala); padding: 0 0.3rem; border-radius: 3px; font-weight: 650; }
+.cal-ev { font-size: 0.75rem; line-height: 1.45; font-weight: 650; padding: 0 0.2rem; border-radius: 2px; background: var(--ct); color: var(--c); border: 1px solid transparent; max-width: 100%; }
+.cal-ev-restanta { background: none; border: 1px dashed var(--c); }
+.cal-bare { gap: 2px 0; padding: 0 0 0.3rem; }
+.cal-bare li { background: var(--ct); color: var(--c); font-size: 0.8125rem; padding: 0.1rem 0.45rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.cal-detaliu { padding: 0.75rem; border-top: 2px solid var(--text); display: grid; gap: 0.5rem; }
+.cal-detaliu a { display: inline-flex; align-items: center; min-height: 2.75rem; }
+.cal-legenda { margin-top: 0.6rem; color: var(--text-slab); font-size: 0.9375rem; }
+
+/* Datele mele, anunțuri, dialog */
+.date-mele { margin-top: 3.5rem; padding-top: 1.75rem; border-top: 1px solid var(--linie); }
+.date-mele .actiuni { margin-top: 1rem; }
+.problema { margin: 1rem 0 0; padding: 0.75rem 1rem; border: 2px solid var(--eroare); border-radius: 6px; background: var(--hartie); }
+.anunturi { position: fixed; z-index: 40; left: 1rem; right: 1rem; bottom: calc(1rem + env(safe-area-inset-bottom)); display: grid; gap: 0.5rem; justify-items: center; pointer-events: none; }
+.anunt { pointer-events: auto; display: flex; align-items: center; gap: 0.75rem; max-width: 34rem; width: 100%; min-height: 3.25rem; padding: 0.25rem 0.5rem 0.25rem 1rem; background: var(--anunt); color: var(--pe-anunt); border-radius: 6px; }
+.anunt span { flex: 1; min-width: 0; padding: 0.4rem 0; }
+.anunt .btn { border-color: transparent; color: var(--anunt-actiune); font-weight: 650; }
+.anunt .btn:hover { text-decoration: underline; }
+.anunt :focus-visible { outline-color: var(--anunt-actiune); }
+dialog { width: min(30rem, calc(100vw - 2rem)); padding: 1.25rem; border: 1px solid var(--contur); border-radius: 10px; background: var(--hartie); color: var(--text); }
+dialog::backdrop { background: rgb(10 16 28 / 0.55); }
+dialog h2 { font-size: 1.25rem; }
+dialog p { margin-top: 0.6rem; }
+dialog .actiuni { margin-top: 1.25rem; justify-content: flex-end; }
+
+@media (max-width: 22.4rem) {
+  .bara-continut { padding-inline: 0.5rem; }
+  .bara nav { margin-left: 0; }
+  .bara nav a { padding: 0 0.35rem; }
+  .bara .btn { padding-inline: 0.25rem; flex: none; }
+  .calendar { margin-inline: -1rem; }
+  .cal-cap, .cal-legenda { padding-inline: 1rem; }
+  .cal-tabel { border-inline: 0; }
+}
+@media (min-width: 40rem) {
+  .azi-lista > li { grid-template-columns: 1fr auto; align-items: center; gap: 0 1rem; }
+  .azi-lista .actiuni { padding-left: 0; flex-wrap: nowrap; }
+  .task-capitol .task-rand { grid-template-columns: 1fr auto 2.75rem; grid-template-areas: "nume bife mai"; }
+  .materie { padding: 1.35rem 1.5rem 0.5rem; }
+  .restante, .azi-lista { padding-inline: 1.5rem; }
+  .puncte { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+@media (min-width: 64rem) {
+  .bara-titlu { display: block; }
+  .bara nav { margin: 0 0.5rem 0 0; }
+  .bara-continut, .pagina { padding-inline: 1.5rem; }
+  .urmatoarea { grid-template-columns: minmax(0, 1fr) 22rem; gap: 3rem; padding: 3.25rem 0 3rem; align-items: end; }
+  .coloane { grid-template-columns: minmax(0, 1fr) 22rem; }
+}
+@media (min-width: 64rem) and (min-height: 54rem) {
+  .calendar { position: sticky; top: 4.5rem; align-self: start; }
+}
+@media (forced-colors: active) {
+  .patratele i.plin, .progres-bara > div { background: Highlight; forced-color-adjust: none; }
+  .filtre label:has(:checked) { outline: 3px solid Highlight; outline-offset: -3px; }
+}
+</style>
+</head>
+<body>
+<a class="salt" href="#azi">Sari la lista de azi</a>
+<header class="bara">
+  <div class="bara-continut">
+    <span class="bara-titlu">Sesiunea de iarnă 2027</span>
+    <nav aria-label="Secțiuni">
+      <a href="#azi">Azi</a>
+      <a href="#materii">Materii</a>
+      <a href="#calendar">Calendar</a>
+      <a href="#date">Date</a>
+    </nav>
+    <button type="button" class="btn btn-simplu" id="buton-tema"></button>
+  </div>
+</header>
+
+<main class="pagina">
+  <div id="probleme" role="alert"></div>
+  <section class="urmatoarea" id="urmatoarea" aria-labelledby="titlu-urmatoarea"></section>
+  <div class="coloane">
+    <div class="principal">
+      <section id="azi" aria-labelledby="titlu-azi"></section>
+      <section id="materii" aria-labelledby="titlu-materii"></section>
+      <section id="restante" class="restante" aria-labelledby="titlu-restante"></section>
+    </div>
+    <section id="calendar" class="calendar" aria-labelledby="titlu-calendar"></section>
+  </div>
+  <section id="date" class="date-mele" aria-labelledby="titlu-date">
+    <h2 id="titlu-date">Datele mele</h2>
+    <p class="sub-titlu">Totul se salvează automat în browserul acesta. Ca să treci pe alt dispozitiv, exportă aici și importă fișierul acolo.</p>
+    <div class="actiuni">
+      <button type="button" class="btn" id="buton-export">Exportă JSON</button>
+      <button type="button" class="btn" id="buton-import">Importă JSON</button>
+      <button type="button" class="btn btn-simplu btn-sterge" id="buton-reia">Reia datele inițiale</button>
+      <input type="file" id="fisier-import" accept=".json,application/json" hidden>
+    </div>
+  </section>
+</main>
+
+<div class="anunturi" id="anunturi" role="status" aria-live="polite"></div>
+<dialog id="dialog" aria-labelledby="titlu-dialog"></dialog>
+<noscript><p style="padding:1rem">Pagina are nevoie de JavaScript ca să afișeze și să salveze progresul.</p></noscript>
+
+<script>
+"use strict";
+
+/* ---------- Constante ---------- */
+const CHEIE = "sesiune-fii-2027";
+const CHEIE_ASPECT = "sesiune-fii-2027-aspect";
+const APLICATIE = "sesiune-fii";
+const VERSIUNE = 1;
+const MAXIM_AZI = 5;
+const PASI = ["Teorie", "Exerciții", "Recapitulat"];
+const ZILE = ["duminică", "luni", "marți", "miercuri", "joi", "vineri", "sâmbătă"];
+const LUNI = ["ianuarie", "februarie", "martie", "aprilie", "mai", "iunie", "iulie", "august", "septembrie", "octombrie", "noiembrie", "decembrie"];
+const CULORI = ["turcoaz", "ocru", "violet", "magenta", "rosu", "verde", "gri"];
+
+/* ---------- Date calendaristice (mereu după ceasul local) ---------- */
+const doua = n => String(n).padStart(2, "0");
+function isoLocal(d) { return d.getFullYear() + "-" + doua(d.getMonth() + 1) + "-" + doua(d.getDate()); }
+function azi() { return isoLocal(new Date()); }
+function oraAcum() { const d = new Date(); return doua(d.getHours()) + ":" + doua(d.getMinutes()); }
+/* Numărul zilei, fără ore și fuse orare: diferența a două numere = zile întregi. */
+function nrZi(iso) { const [a, l, z] = iso.split("-").map(Number); return Date.UTC(a, l - 1, z) / 86400000; }
+function isoDinNr(n) { return new Date(n * 86400000).toISOString().slice(0, 10); }
+function zilePana(iso) { return nrZi(iso) - nrZi(azi()); }
+function ziuaSaptamanii(iso) { return (nrZi(iso) + 4) % 7; } /* 0 = duminică */
+function eData(v) { return typeof v === "string" && /^\d{4}-\d{2}-\d{2}$/.test(v) && isoDinNr(nrZi(v)) === v; }
+function eOra(v) { return typeof v === "string" && /^([01]\d|2[0-3]):[0-5]\d$/.test(v); }
+
+function ziLuna(iso) {
+  const [a, l, z] = iso.split("-").map(Number);
+  const anSesiune = Number(DATE_INITIALE.calendar.deLa.slice(0, 4));
+  return z + " " + LUNI[l - 1] + (a === anSesiune ? "" : " " + a);
+}
+function dataLunga(iso) { return ZILE[ziuaSaptamanii(iso)] + ", " + ziLuna(iso); }
+function intervalText(a, b) {
+  if (a === b) return ziLuna(a);
+  return a.slice(0, 7) === b.slice(0, 7) ? Number(a.slice(8)) + "–" + ziLuna(b) : ziLuna(a) + " – " + ziLuna(b);
+}
+function oreText(ev) {
+  if (!ev.oraStart) return "";
+  const scurt = o => o.endsWith(":00") ? o.slice(0, 2) : o;
+  if (!ev.oraEnd) return "ora " + ev.oraStart;
+  const fixe = ev.oraStart.endsWith(":00") && ev.oraEnd.endsWith(":00");
+  return fixe ? scurt(ev.oraStart) + "–" + scurt(ev.oraEnd) : ev.oraStart + "–" + ev.oraEnd;
+}
+
+/* ---------- Texte ---------- */
+/* 1 zi, 2 zile, 19 zile, 20 de zile, 101 zile, 120 de zile */
+function plural(n, unul, multe) {
+  if (n === 1) return "1 " + unul;
+  const rest = Math.abs(n) % 100;
+  const cuDe = Number.isInteger(n) && n !== 0 && (rest === 0 || rest >= 20);
+  return String(n).replace(".", ",") + (cuDe ? " de " : " ") + multe;
+}
+function zile(n) { return plural(n, "zi", "zile"); }
+function mare(s) { return s ? s[0].toLocaleUpperCase("ro") + s.slice(1) : s; }
+
+/* ---------- Construirea elementelor ---------- */
+const PROPRIETATI = new Set(["checked", "value", "disabled", "open", "selected"]);
+function h(nume, atribute, ...copii) {
+  const el = document.createElement(nume);
+  const proprietati = [];
+  for (const [k, v] of Object.entries(atribute || {})) {
+    if (v === null || v === undefined || v === false) continue;
+    if (k.startsWith("on")) el.addEventListener(k.slice(2), v);
+    else if (PROPRIETATI.has(k)) proprietati.push([k, v]);
+    else el.setAttribute(k, v === true ? "" : v);
+  }
+  el.append(...copii.flat(Infinity).filter(c => c !== null && c !== undefined && c !== false && c !== ""));
+  for (const [k, v] of proprietati) el[k] = v; /* după copii, ca <select> să-și găsească opțiunea */
+  return el;
+}
+function buton(text, laClick, alte) {
+  const a = Object.assign({ type: "button", class: "btn", onclick: laClick }, alte);
+  return h("button", a, text);
+}
+function camp(eticheta, control, ajutor) {
+  return h("label", { class: "camp" }, h("span", {}, eticheta), control, ajutor && h("small", { class: "ajutor" }, ajutor));
+}
+function sertar(cheie, titlu, rezumat, ...continut) {
+  return h("details", {
+    class: "sertar", open: !!aspect.deschise[cheie],
+    ontoggle: e => { if (aspect.deschise[cheie] !== e.target.open) { aspect.deschise[cheie] = e.target.open; salveazaAspect(); } }
+  }, h("summary", { "data-k": "sertar-" + cheie }, titlu, rezumat && h("span", { class: "rezumat" }, rezumat)),
+  h("div", { class: "sertar-continut" }, ...continut));
+}
+
+/* ---------- Starea și normalizarea ei ---------- */
+function idNou() { return "x" + Date.now().toString(36) + Math.random().toString(36).slice(2, 8); }
+function sigurUrl(u) {
+  try { const x = new URL(String(u)); return x.protocol === "http:" || x.protocol === "https:" ? x.href : ""; } catch (e) { return ""; }
+}
+
+/* Transformă datele inițiale sau un fișier importat într-o stare completă și sigură. */
+function normalizeaza(brut) {
+  if (!brut || typeof brut !== "object" || brut.aplicatie !== APLICATIE || !Array.isArray(brut.materii)) {
+    throw new Error("Fișierul nu este un export din pagina aceasta.");
+  }
+  if (Number(brut.versiune) > VERSIUNE) throw new Error("Fișierul vine dintr-o versiune mai nouă a paginii.");
+  const folosite = new Set();
+  const id = v => { let r = typeof v === "string" && v && !folosite.has(v) ? v : idNou(); folosite.add(r); return r; };
+  const txt = v => typeof v === "string" ? v : typeof v === "number" ? String(v) : "";
+  const lista = v => Array.isArray(v) ? v.filter(x => x !== null && x !== undefined) : [];
+  const culoare = v => CULORI.includes(v) ? v : "gri";
+
+  const evaluare = e => ({
+    id: id(e.id), nume: txt(e.nume) || "Evaluare",
+    data: eData(e.data) ? e.data : "",
+    deLa: eData(e.deLa) ? e.deLa : "", panaLa: eData(e.panaLa) ? e.panaLa : "",
+    perioada: txt(e.perioada),
+    oraStart: eOra(e.oraStart) ? e.oraStart : "", oraEnd: eOra(e.oraEnd) ? e.oraEnd : "",
+    sali: txt(e.sali), puncte: Number(e.puncte) > 0 ? Number(e.puncte) : 0,
+    confirmat: e.confirmat === true
+  });
+  const task = (t, tip) => {
+    if (typeof t === "string") t = { text: t };
+    const trei = Array.isArray(t.bife) ? t.bife.length === 3 : (t.tip || tip) === "capitol";
+    return {
+      id: id(t.id), text: txt(t.text) || "Fără nume", eticheta: txt(t.eticheta),
+      bife: Array.from({ length: trei ? 3 : 1 }, (_, i) => Array.isArray(t.bife) && t.bife[i] === true),
+      greu: t.greu === true, fixat: t.fixat === true,
+      amanatPana: eData(t.amanatPana) ? t.amanatPana : ""
+    };
+  };
+
+  const punctaj = brut.puncte && typeof brut.puncte === "object" ? brut.puncte : {};
+  const aziBrut = brut.azi && typeof brut.azi === "object" ? brut.azi : {};
+  return {
+    aplicatie: APLICATIE, versiune: VERSIUNE,
+    materii: lista(brut.materii).map(m => ({
+      id: id(m.id), nume: txt(m.nume) || "Materie", cod: txt(m.cod) || txt(m.nume) || "Materie", culoare: culoare(m.culoare),
+      facultativ: m.facultativ === true, ascuns: m.ascuns === true, notite: txt(m.notite),
+      linkuri: lista(m.linkuri).map(l => ({ id: id(l.id), titlu: txt(l.titlu) || txt(l.url), url: sigurUrl(l.url) })).filter(l => l.url),
+      evaluari: lista(m.evaluari).map(evaluare),
+      grupuri: lista(m.grupuri).map(g => {
+        const tip = g.tip === "capitol" ? "capitol" : "task";
+        return { id: id(g.id), nume: txt(g.nume) || "Task-uri", descriere: txt(g.descriere), tip, evaluare: txt(g.evaluare), taskuri: lista(g.taskuri).map(t => task(t, tip)) };
+      })
+    })),
+    restante: lista(brut.restante).map(r => Object.assign(evaluare(r), {
+      cod: txt(r.cod) || "Rest.", culoare: culoare(r.culoare), materie: txt(r.materie), particip: r.particip === true
+    })),
+    puncte: Object.fromEntries(DATE_INITIALE.punctaj.probe.map(p => [p.id, txt(punctaj[p.id])])),
+    azi: {
+      data: eData(aziBrut.data) ? aziBrut.data : "",
+      facute: lista(aziBrut.facute).filter(f => typeof f.id === "string" && Number.isInteger(f.pas)).map(f => ({ id: f.id, pas: f.pas }))
+    }
+  };
+}
+function stareInitiala() {
+  return normalizeaza(Object.assign(JSON.parse(JSON.stringify(DATE_INITIALE)), { aplicatie: APLICATIE, versiune: VERSIUNE }));
+}
+
+/* ---------- Salvare și încărcare ---------- */
+const probleme = new Map();
+function arataProbleme() {
+  document.getElementById("probleme").replaceChildren(...[...probleme.values()].map(t => h("p", { class: "problema" }, t)));
+}
+function salveaza() {
+  try {
+    localStorage.setItem(CHEIE, JSON.stringify(stare));
+    if (probleme.delete("salvare")) arataProbleme();
+  } catch (e) {
+    probleme.set("salvare", "Browserul nu permite salvarea aici. Exportă JSON înainte să închizi pagina, altfel pierzi modificările.");
+    arataProbleme();
+  }
+}
+function incarca() {
+  let text = null;
+  try { text = localStorage.getItem(CHEIE); } catch (e) { return stareInitiala(); }
+  if (text === null) return stareInitiala();
+  try { return normalizeaza(JSON.parse(text)); }
+  catch (e) {
+    /* Nu aruncăm nimic: păstrăm textul original sub altă cheie. */
+    const copie = CHEIE + "-copie-" + Date.now();
+    try { localStorage.setItem(copie, text); } catch (e2) {}
+    probleme.set("citire", "Datele salvate nu au putut fi citite, așa că vezi datele inițiale. Originalul e păstrat în browser, la cheia „" + copie + "”. Dacă ai un export, importă-l.");
+    return stareInitiala();
+  }
+}
+function salveazaAspect() { try { localStorage.setItem(CHEIE_ASPECT, JSON.stringify(aspect)); } catch (e) {} }
+function incarcaAspect() {
+  let a = {};
+  try { a = JSON.parse(localStorage.getItem(CHEIE_ASPECT) || "{}") || {}; } catch (e) {}
+  return {
+    tema: a.tema === "luminos" || a.tema === "intunecat" ? a.tema : "",
+    filtru: ["toate", "defacut", "gata"].includes(a.filtru) ? a.filtru : "toate",
+    deschise: a.deschise && typeof a.deschise === "object" ? a.deschise : {}
+  };
+}
+
+let aspect = incarcaAspect();
+let stare = incarca();
+/* Ce e deschis pe moment: formulare, opțiuni, ziua aleasă. Nu se salvează. */
+const temp = { optiuni: "", editTask: "", editEval: "", evalNoua: "", adauga: "", linkNou: "", zi: "" };
+
+/* ---------- Evaluări ---------- */
+function situatie(ev) {
+  if (ev.data) {
+    const d = zilePana(ev.data);
+    const incheiata = d < 0 || (d === 0 && !!ev.oraEnd && oraAcum() >= ev.oraEnd);
+    const laOra = ev.oraStart ? ", la " + ev.oraStart : "";
+    return {
+      tip: "fix", incheiata, cheie: d,
+      scurt: incheiata ? "încheiată" : d === 0 ? "azi" : d === 1 ? "mâine" : zile(d),
+      peste: d === 0 ? "azi" + laOra : d === 1 ? "mâine" + laOra : "peste " + zile(d)
+    };
+  }
+  if (ev.panaLa) {
+    const max = zilePana(ev.panaLa);
+    const min = ev.deLa ? zilePana(ev.deLa) : null;
+    if (max < 0) return { tip: "interval", incheiata: true, cheie: max, scurt: "perioadă încheiată", peste: "" };
+    if (min !== null && min > 0) {
+      const t = min === max ? zile(min) : min + "–" + zile(max);
+      return { tip: "interval", incheiata: false, inCurs: false, cheie: min, scurt: t, peste: "peste " + t };
+    }
+    return {
+      tip: "interval", incheiata: false, inCurs: true, cheie: min === null ? max : 0,
+      scurt: max === 0 ? "cel târziu azi" : "cel mult " + zile(max),
+      peste: max === 0 ? "cel târziu azi" : "până pe " + ziLuna(ev.panaLa)
+    };
+  }
+  return { tip: "fara", incheiata: false, cheie: Infinity, scurt: "fără dată", peste: "fără dată" };
+}
+function candText(ev) {
+  if (ev.data) return [dataLunga(ev.data), oreText(ev)].filter(Boolean).join(", ");
+  if (ev.panaLa) return [ev.perioada, ev.deLa ? intervalText(ev.deLa, ev.panaLa) : "până pe " + ziLuna(ev.panaLa), oreText(ev)].filter(Boolean).join(", ");
+  return ev.perioada || "dată necompletată";
+}
+function lipsuri(ev) {
+  return [!ev.data && "zi", !ev.oraStart && "oră", !ev.sali && "sală"].filter(Boolean);
+}
+function saliText(ev) { return ev.sali ? (/[,;]/.test(ev.sali) ? "Săli: " : "Sală: ") + ev.sali : ""; }
+function dupaData(a, b) {
+  const x = situatie(a), y = situatie(b);
+  if (x.incheiata !== y.incheiata) return x.incheiata ? 1 : -1;
+  if (x.cheie !== y.cheie) return x.cheie < y.cheie ? -1 : 1;
+  return (a.oraStart || "99").localeCompare(b.oraStart || "99");
+}
+function materiiVizibile() { return stare.materii.filter(m => !m.ascuns); }
+function evaluariActive() {
+  return materiiVizibile().flatMap(m => m.evaluari.map(ev => ({ ev, materie: m.id, cod: m.cod, culoare: m.culoare })))
+    .concat(stare.restante.filter(r => r.particip).map(r => ({ ev: r, materie: "", cod: r.cod, culoare: r.culoare })))
+    .filter(x => !situatie(x.ev).incheiata).sort((a, b) => dupaData(a.ev, b.ev));
+}
+
+/* ---------- Task-uri ---------- */
+const gata = t => t.bife.every(Boolean);
+const vizibil = t => aspect.filtru === "toate" || (aspect.filtru === "gata") === gata(t);
+function numara(materii) {
+  let total = 0, facute = 0;
+  for (const m of materii) for (const g of m.grupuri) for (const t of g.taskuri) { total += t.bife.length; facute += t.bife.filter(Boolean).length; }
+  return { total, facute, procent: total ? Math.floor(facute * 100 / total) : 0 };
+}
+function gasesteTask(idTask) {
+  for (const m of stare.materii) for (const g of m.grupuri) { const t = g.taskuri.find(x => x.id === idTask); if (t) return { m, g, t }; }
+  return null;
+}
+function gasesteGrup(idGrup) { for (const m of stare.materii) for (const g of m.grupuri) if (g.id === idGrup) return g; return null; }
+
+/* Evaluarea pentru care se pregătește un grup: cea legată de el sau următoarea la materie. */
+function evaluarePentru(m, g) {
+  const legata = g.evaluare && m.evaluari.find(e => e.id === g.evaluare);
+  const posibile = (legata ? [legata] : m.evaluari).filter(e => !situatie(e).incheiata).sort(dupaData);
+  if (posibile[0]) return posibile[0];
+  return stare.restante.find(r => r.particip && r.materie === m.id && !situatie(r).incheiata) || null;
+}
+function pasUrmator(t) { return t.bife.indexOf(false); }
+
+/* Alegerea pentru „Azi”:
+   scor = zilele rămase, înjumătățite la capitolele grele, crescute cu 25%
+   pentru fiecare task deja ales la aceeași evaluare (ca lista să nu fie dintr-o singură materie).
+   Scor mic = prioritate. Task-urile fixate vin primele; recapitularea vine după teorie și exerciții. */
+function candidati() {
+  const bifateAzi = new Map(stare.azi.data === azi() ? stare.azi.facute.map(f => [f.id, f.pas]) : []);
+  const rezultat = [];
+  materiiVizibile().forEach((m, im) => {
+    let ordine = 0;
+    for (const g of m.grupuri) {
+      const ev = evaluarePentru(m, g);
+      for (const t of g.taskuri) {
+        ordine++;
+        const facut = bifateAzi.has(t.id) && t.bife[bifateAzi.get(t.id)] === true;
+        if (!facut && (gata(t) || (!ev && !t.fixat))) continue;
+        const pas = facut ? bifateAzi.get(t.id) : pasUrmator(t);
+        const cheie = ev ? situatie(ev).cheie : 999;
+        rezultat.push({ m, t, ev, pas, facut, zile: Math.min(Math.max(cheie, 0.5), 999), recap: t.bife.length === 3 && pas === 2 ? 1 : 0, im, ordine });
+      }
+    }
+  });
+  return rezultat;
+}
+function listaAzi() {
+  const toti = candidati();
+  const amanat = c => !c.facut && c.t.amanatPana > azi();
+  const amanate = toti.filter(amanat), facute = toti.filter(c => c.facut).length;
+  let ramasi = toti.filter(c => !amanat(c)), facuteRamase = facute;
+  const lista = [], perEvaluare = new Map();
+  while (lista.length < MAXIM_AZI && ramasi.length) {
+    /* Ce ai bifat azi intră în calcul la fel ca înainte, deci lista nu își schimbă ordinea,
+       și are mereu loc rezervat. */
+    const posibili = MAXIM_AZI - lista.length <= facuteRamase ? ramasi.filter(c => c.facut) : ramasi;
+    const scor = c => c.zile * (c.t.greu ? 0.5 : 1) * (1 + 0.25 * (perEvaluare.get(c.ev && c.ev.id) || 0));
+    const bun = posibili.reduce((a, b) => {
+      const dif = (b.t.fixat - a.t.fixat) || (scor(a) - scor(b)) || (a.recap - b.recap) || (a.im - b.im) || (a.ordine - b.ordine);
+      return dif > 0 ? b : a;
+    });
+    lista.push(bun);
+    if (bun.facut) facuteRamase--;
+    ramasi = ramasi.filter(c => c !== bun);
+    if (bun.ev) perEvaluare.set(bun.ev.id, (perEvaluare.get(bun.ev.id) || 0) + 1);
+  }
+  return { lista, facute, amanate, ramasi: ramasi.filter(c => !c.facut).length, fixate: toti.filter(c => c.t.fixat && !amanat(c)).length };
+}
+function bifeaza(t, pas, valoare) {
+  if (stare.azi.data !== azi()) stare.azi = { data: azi(), facute: [] };
+  if (valoare) {
+    if (listaAzi().lista.some(x => !x.facut && x.t.id === t.id && x.pas === pas)) stare.azi.facute.push({ id: t.id, pas });
+  } else {
+    stare.azi.facute = stare.azi.facute.filter(f => !(f.id === t.id && f.pas === pas));
+  }
+  /* Dacă rândul dispare din lista filtrată, focusul trece pe rândul vecin. */
+  const { m, g } = gasesteTask(t.id), vizibile = g.taskuri.filter(vizibil), i = vizibile.indexOf(t);
+  const vecin = vizibile[i + 1] || vizibile[i - 1];
+  t.bife[pas] = valoare;
+  schimbat(vecin && vecin !== t ? "mai-" + vecin.id : "sertar-lista-" + m.id);
+}
+function amana(t) {
+  t.amanatPana = isoDinNr(nrZi(azi()) + 1);
+  schimbat("titlu-azi");
+  anunt("Amânat până mâine: " + t.text, () => { const x = gasesteTask(t.id); if (x) x.t.amanatPana = ""; });
+}
+function muta(g, t, directie) {
+  const vizibile = g.taskuri.filter(vizibil);
+  const vecin = vizibile[vizibile.indexOf(t) + directie];
+  if (!vecin) return;
+  g.taskuri.splice(g.taskuri.indexOf(t), 1);
+  g.taskuri.splice(g.taskuri.indexOf(vecin) + (directie > 0 ? 1 : 0), 0, t);
+  schimbat(directie < 0 ? "jos-" + t.id : "sus-" + t.id);
+}
+function stergeTask(g, t) {
+  const poz = g.taskuri.indexOf(t);
+  const vecin = g.taskuri.filter(vizibil).filter((x, i, l) => l[i - 1] === t || l[i + 1] === t).pop();
+  g.taskuri.splice(poz, 1);
+  temp.optiuni = "";
+  schimbat(vecin ? "mai-" + vecin.id : "adauga-" + g.id);
+  anunt("Șters: " + t.text, () => {
+    const grup = gasesteGrup(g.id);
+    if (grup && !gasesteTask(t.id)) grup.taskuri.splice(Math.min(poz, grup.taskuri.length), 0, t);
+    return "mai-" + t.id;
+  });
+}
+
+/* ---------- Desenarea paginii ---------- */
+let ultimaCheie = "", semnaturaAfisata = "";
+document.addEventListener("click", e => { const x = e.target.closest && e.target.closest("[data-k]"); ultimaCheie = x ? x.dataset.k : ""; }, true);
+const dupaCheie = k => k ? document.querySelector('[data-k="' + CSS.escape(k) + '"]') : null;
+
+function schimbat(focusRezerva) { salveaza(); deseneaza(focusRezerva); }
+
+function deseneaza(focusRezerva) {
+  /* Ținem minte focusul, poziția pe ecran și textele nesalvate din formulare. */
+  const activ = document.activeElement;
+  const cheieActiva = activ && activ.dataset ? activ.dataset.k : "";
+  const reper = dupaCheie(cheieActiva || ultimaCheie);
+  const sus = reper ? reper.getBoundingClientRect().top : null;
+  let selectie = null;
+  try { if (cheieActiva && typeof activ.selectionStart === "number") selectie = [activ.selectionStart, activ.selectionEnd]; } catch (e) {}
+  const ciorne = [...document.querySelectorAll("form[data-form]")].map(f => [f.dataset.form, [...f.elements].filter(c => c.name).map(c => c.type === "checkbox" || c.type === "radio" ? c.checked : c.value)]);
+
+  deseneazaUrmatoarea();
+  deseneazaAzi();
+  deseneazaMaterii();
+  deseneazaRestante();
+  deseneazaCalendar();
+  semnaturaAfisata = semnatura();
+
+  for (const [cheie, valori] of ciorne) {
+    const f = document.querySelector('form[data-form="' + CSS.escape(cheie) + '"]');
+    if (f) [...f.elements].filter(c => c.name).forEach((c, i) => { if (c.type === "checkbox" || c.type === "radio") c.checked = valori[i]; else c.value = valori[i]; });
+  }
+  if (cheieActiva || focusRezerva) {
+    let tinta = dupaCheie(cheieActiva);
+    if (!tinta || tinta.disabled) tinta = dupaCheie(focusRezerva);
+    if (tinta) {
+      tinta.focus({ preventScroll: true });
+      if (selectie) { try { tinta.setSelectionRange(selectie[0], selectie[1]); } catch (e) {} }
+    }
+  }
+  const reperNou = dupaCheie(cheieActiva || ultimaCheie);
+  if (sus !== null && reperNou) {
+    const dif = reperNou.getBoundingClientRect().top - sus;
+    if (Math.abs(dif) > 1) window.scrollBy(0, dif);
+  }
+}
+/* Deschide un formular sau o listă de opțiuni și mută focusul în el. */
+function deschide(schimbari, focus) {
+  Object.assign(temp, schimbari);
+  deseneaza();
+  const tinta = dupaCheie(focus);
+  if (tinta) { tinta.focus(); if (tinta.scrollIntoView) tinta.scrollIntoView({ block: "nearest" }); }
+}
+const semnatura = () => azi() + stare.materii.flatMap(m => m.evaluari).concat(stare.restante).map(e => situatie(e).incheiata ? 1 : 0).join("");
+
+const cod = x => h("span", { class: "cod", "data-culoare": x.culoare }, x.cod);
+const neconfirmat = ev => !ev.confirmat && h("span", { class: "eticheta eticheta-neconfirmat" }, "De confirmat");
+
+function deseneazaUrmatoarea() {
+  const active = evaluariActive();
+  const text = h("div", {});
+  if (!active.length) {
+    text.append(h("h1", { id: "titlu-urmatoarea" }, "Nu mai ai evaluări programate"),
+      h("p", { class: "urm-fixa" }, "Dacă mergi la o restanță sau la o mărire, bifeaz-o în secțiunea Restanțe și apare aici."));
+  } else {
+    const prima = active[0].ev, s = situatie(prima);
+    const grup = active.filter(x => x.ev.data === prima.data && (prima.data || (x.ev.deLa === prima.deLa && x.ev.panaLa === prima.panaLa)));
+    const multe = grup.length > 1;
+    const titlu = s.inCurs && s.peste.startsWith("până")
+      ? (multe ? "Următoarele evaluări pot fi oricând " : "Următoarea evaluare poate fi oricând ") + s.peste
+      : (multe ? "Următoarele evaluări sunt " : "Următoarea evaluare e ") + s.peste;
+    text.append(h("h1", { id: "titlu-urmatoarea" }, titlu));
+    if (s.tip === "interval") text.append(h("p", { class: "urm-cand" }, mare(candText(Object.assign({}, prima, { oraStart: "" }))) + (multe ? ". Zilele exacte sunt de completat." : ". Ziua exactă e de completat.")));
+    text.append(h("ul", { class: "urm-lista" }, grup.map(x => h("li", {}, cod(x),
+      h("a", { href: x.materie ? "#m-" + x.materie : "#restante" }, x.ev.nume), neconfirmat(x.ev),
+      s.tip === "fix" && h("span", {}, [candText(x.ev), saliText(x.ev)].filter(Boolean).join(". "))))));
+    if (s.tip !== "fix") {
+      const fixa = active.find(x => x.ev.data);
+      if (fixa) text.append(h("p", { class: "urm-fixa" }, "Prima cu zi fixă: " + fixa.ev.nume + ", " + candText(fixa.ev) + ", " + situatie(fixa.ev).peste.replace(/, la .*/, "") + "."));
+    }
+  }
+  const vizibile = materiiVizibile(), n = numara(vizibile);
+  const total = h("div", { class: "total" },
+    h("p", { class: "total-text" }, h("span", {}, "Progres total: " + n.facute + " din " + plural(n.total, "bifă", "bife")), h("span", {}, n.procent + "%")),
+    h("div", { class: "patratele", "aria-hidden": "true" }, vizibile.flatMap(m => {
+      const x = numara([m]);
+      return Array.from({ length: x.total }, (_, i) => h("i", { "data-culoare": m.culoare, class: i < x.facute ? "plin" : null }));
+    })));
+  document.getElementById("urmatoarea").replaceChildren(text, total);
+}
+
+function deseneazaAzi() {
+  const a = listaAzi();
+  const zona = [
+    h("h2", { id: "titlu-azi", tabindex: "-1", "data-k": "titlu-azi" }, "Azi, " + dataLunga(azi()).replace(/ \d{4}$/, "")),
+    h("p", { class: "sub-titlu" }, "Alese după cât de aproape e evaluarea. Capitolele grele au prioritate.")
+  ];
+  if (a.lista.length) {
+    zona.push(h("ul", { class: "azi-lista" }, a.lista.map(x => {
+      const pas = x.t.bife.length === 3 ? PASI[x.pas] : "";
+      return h("li", { class: x.facut ? "azi-gata" : null, "data-culoare": x.m.culoare },
+        h("label", { class: "azi-bifa" },
+          h("input", { type: "checkbox", checked: !!x.facut, "data-k": "azi-" + x.t.id + "-" + x.pas, onchange: e => bifeaza(x.t, x.pas, e.target.checked) }),
+          h("span", {},
+            h("span", { class: "azi-nume" }, x.t.text + (pas ? ": " + pas.toLowerCase() : "")),
+            h("span", { class: "azi-detalii" }, cod(x.m),
+              x.t.fixat && !x.facut && h("span", { class: "eticheta" }, "Fixat"),
+              x.t.greu && h("span", { class: "eticheta eticheta-greu" }, "Greu"),
+              !x.facut && x.ev && h("span", {}, x.ev.nume + ", " + situatie(x.ev).peste)))),
+        !x.facut && h("div", { class: "actiuni" },
+          buton(x.t.fixat ? "Nu mai fixa" : "Fixează", () => { x.t.fixat = !x.t.fixat; schimbat("titlu-azi"); }, { class: "btn btn-simplu", "data-k": "fix-" + x.t.id, "aria-label": (x.t.fixat ? "Nu mai fixa: " : "Fixează: ") + x.t.text }),
+          buton("Amână", () => amana(x.t), { class: "btn btn-simplu", "data-k": "amana-" + x.t.id, "aria-label": "Amână până mâine: " + x.t.text })));
+    })));
+  }
+  if (a.facute >= MAXIM_AZI) {
+    zona.push(h("p", { class: "azi-nota" }, "Lista de azi e gata.", a.ramasi > 0 && buton("Alege alte task-uri", () => { stare.azi.facute = []; schimbat("titlu-azi"); }, { "data-k": "alte" })));
+  } else if (!a.lista.length) {
+    zona.push(h("p", { class: "gol azi-lista-goala" }, a.amanate.length ? "Tot ce a rămas e amânat până mâine."
+      : numara(materiiVizibile()).total === 0 ? "Adaugă capitole sau task-uri la materii și apar aici."
+      : "Nu a rămas nimic de bifat pentru evaluările care urmează."));
+  }
+  if (a.amanate.length) {
+    zona.push(h("p", { class: "azi-nota" }, plural(a.amanate.length, "task amânat", "task-uri amânate") + " până mâine.",
+      buton("Readu în listă", () => { a.amanate.forEach(c => { c.t.amanatPana = ""; }); schimbat("titlu-azi"); }, { class: "btn btn-simplu", "data-k": "readu" })));
+  }
+  if (a.fixate > MAXIM_AZI) zona.push(h("p", { class: "azi-nota" }, "Ai fixat mai multe task-uri decât încap; aici apar cele mai apropiate de evaluare."));
+  document.getElementById("azi").replaceChildren(...zona);
+}
+
+/* ---------- Materii ---------- */
+function deseneazaMaterii() {
+  const vizibile = materiiVizibile();
+  const ordonate = vizibile.map((m, i) => ({ m, i, prima: m.evaluari.slice().sort(dupaData)[0] }))
+    .sort((a, b) => (a.prima && b.prima ? dupaData(a.prima, b.prima) : a.prima ? -1 : b.prima ? 1 : 0) || a.i - b.i).map(x => x.m);
+  const chei = vizibile.map(m => "lista-" + m.id);
+  const toateDeschise = chei.every(k => aspect.deschise[k]);
+  const filtru = (valoare, text) => h("label", {}, h("input", {
+    type: "radio", name: "filtru", value: valoare, checked: aspect.filtru === valoare, "data-k": "filtru-" + valoare,
+    onchange: () => {
+      aspect.filtru = valoare;
+      temp.optiuni = "";
+      if (valoare !== "toate" && !chei.some(k => aspect.deschise[k])) chei.forEach(k => { aspect.deschise[k] = true; });
+      salveazaAspect(); deseneaza();
+    }
+  }), text);
+  const ascunse = stare.materii.filter(m => m.ascuns);
+  document.getElementById("materii").replaceChildren(
+    h("h2", { id: "titlu-materii" }, "Materii"),
+    h("div", { class: "unelte" },
+      h("fieldset", { class: "filtre" }, h("legend", { class: "doar-cititor" }, "Arată task-urile"), filtru("toate", "Toate"), filtru("defacut", "De făcut"), filtru("gata", "Gata")),
+      buton(toateDeschise ? "Închide listele" : "Deschide listele", () => { chei.forEach(k => { aspect.deschise[k] = !toateDeschise; }); salveazaAspect(); deseneaza(); }, { class: "btn btn-simplu", "data-k": "toate-listele" })),
+    h("div", { class: "materii" }, ordonate.map(cardMaterie)),
+    ascunse.length ? h("div", { class: "ascunse" }, ascunse.map(m => [
+      h("span", {}, "Ascuns: " + m.nume + (m.facultativ ? " (facultativ)" : "")),
+      buton("Arată", () => { m.ascuns = false; schimbat("ascunde-" + m.id); }, { "data-k": "arata-" + m.id, "aria-label": "Arată materia " + m.nume })])) : ""
+  );
+}
+
+function cardMaterie(m) {
+  const n = numara([m]);
+  const deFacut = m.grupuri.flatMap(g => g.taskuri).filter(t => !gata(t)).length;
+  const areTaskuri = n.total > 0;
+  return h("article", { class: "materie", id: "m-" + m.id, "data-culoare": m.culoare, "aria-labelledby": "nume-" + m.id },
+    h("header", { class: "materie-cap" }, cod(m), h("h3", { id: "nume-" + m.id }, m.nume),
+      m.facultativ && h("span", { class: "eticheta" }, "facultativ"),
+      m.facultativ && buton("Ascunde", () => { m.ascuns = true; schimbat("arata-" + m.id); }, { class: "btn btn-simplu", "data-k": "ascunde-" + m.id, "aria-label": "Ascunde materia " + m.nume })),
+    h("ul", { class: "evaluari" }, m.evaluari.slice().sort(dupaData).map(ev => h("li", {}, temp.editEval === ev.id ? formularEvaluare(ev, m.evaluari) : randEvaluare(ev))),
+      temp.evalNoua === m.id && h("li", {}, formularEvaluare(null, m.evaluari))),
+    h("div", { class: "progres" },
+      h("p", { class: "progres-text" }, h("span", {}, areTaskuri ? n.facute + " din " + plural(n.total, "bifă", "bife") : "Niciun task adăugat"), areTaskuri && h("span", {}, n.procent + "%")),
+      h("div", { class: "progres-bara", role: "progressbar", "aria-label": "Progres " + m.nume, "aria-valuemin": "0", "aria-valuemax": "100", "aria-valuenow": String(n.procent) }, h("div", { style: "width:" + (n.total ? n.facute * 100 / n.total : 0) + "%" }))),
+    sertar("lista-" + m.id, "Listă de bifat", areTaskuri ? (deFacut ? deFacut + " de făcut" : "totul e gata") : "", m.grupuri.map(g => grupTaskuri(m, g))),
+    m.id === DATE_INITIALE.punctaj.materie && sertar("punctaj", "Punctaj și notă", "", calculator()),
+    sertar("notite-" + m.id, "Notițe și linkuri", m.linkuri.length ? plural(m.linkuri.length, "link", "linkuri") : "", notite(m))
+  );
+}
+
+/* ---------- Rânduri și formulare pentru evaluări ---------- */
+function randEvaluare(ev, participare) {
+  const s = situatie(ev), lipsa = lipsuri(ev);
+  const detalii = [saliText(ev), ev.puncte && plural(ev.puncte, "punct", "puncte"), !s.incheiata && lipsa.length && "De completat: " + lipsa.join(", ")].filter(Boolean).join(". ");
+  return h("div", { class: "evaluare" + (s.incheiata ? " ev-incheiata" : ""), "data-culoare": ev.culoare },
+    h("p", { class: "ev-nume" }, ev.cod && cod(ev), ev.nume, neconfirmat(ev)),
+    h("p", { class: "ev-zile" }, s.scurt),
+    h("p", { class: "ev-info" }, h("strong", {}, mare(candText(ev))), detalii && h("br"), detalii),
+    buton("Editează", () => deschide({ editEval: ev.id, evalNoua: "" }, "ev-nume-" + ev.id), { class: "btn btn-simplu", "data-k": "edit-ev-" + ev.id, "aria-label": "Editează " + ev.nume }),
+    participare);
+}
+function formularEvaluare(ev, lista) {
+  const nou = !ev, cheie = nou ? "noua" : ev.id;
+  const v = ev || { nume: "", data: "", deLa: "", panaLa: "", perioada: "", oraStart: "", oraEnd: "", sali: "", confirmat: true };
+  const inchide = () => { const mat = temp.evalNoua; Object.assign(temp, { editEval: "", evalNoua: "" }); return nou ? "eval-noua-" + mat : "edit-ev-" + ev.id; };
+  const eroare = h("p", { class: "eroare", role: "alert" });
+  const f = h("form", {
+    class: "formular", "data-form": "ev-" + cheie, novalidate: true,
+    onsubmit: e => {
+      e.preventDefault();
+      const c = f.elements, x = {
+        nume: c.nume.value.trim(), data: c.data.value, deLa: c.deLa.value, panaLa: c.panaLa.value, perioada: c.perioada.value.trim(),
+        oraStart: c.oraStart.value, oraEnd: c.oraEnd.value, sali: c.sali.value.trim(), confirmat: c.confirmat.checked
+      };
+      const incomplet = ["data", "deLa", "panaLa", "oraStart", "oraEnd"].find(k => c[k].validity.badInput);
+      const gresit =
+        !x.nume ? ["nume", "Scrie numele evaluării."] :
+        incomplet ? [incomplet, "Data sau ora e scrisă doar pe jumătate. Completeaz-o sau golește câmpul."] :
+        x.deLa && !x.panaLa ? ["panaLa", "Completează și sfârșitul intervalului."] :
+        x.deLa && x.panaLa < x.deLa ? ["panaLa", "Intervalul se termină înainte să înceapă."] :
+        x.oraEnd && !x.oraStart ? ["oraStart", "Completează și ora de început."] :
+        x.oraEnd && x.oraEnd <= x.oraStart ? ["oraEnd", "Ora de sfârșit trebuie să fie după cea de început."] : null;
+      if (gresit) { eroare.textContent = gresit[1]; c[gresit[0]].focus(); return; }
+      if (nou) lista.push(Object.assign({ id: idNou(), puncte: 0 }, x)); else Object.assign(ev, x);
+      schimbat(inchide());
+    },
+    onkeydown: e => { if (e.key === "Escape") { e.stopPropagation(); deseneaza(inchide()); } }
+  },
+  camp("Nume", h("input", { type: "text", name: "nume", value: v.nume, autocomplete: "off", "data-k": "ev-nume-" + cheie })),
+  camp("Zi exactă", h("input", { type: "date", name: "data", value: v.data, "data-k": "ev-data-" + cheie }), "Lasă gol cât timp nu știi ziua. Atunci apare intervalul de mai jos."),
+  h("div", { class: "doua" },
+    camp("Interval, de la", h("input", { type: "date", name: "deLa", value: v.deLa, "data-k": "ev-dela-" + cheie })),
+    camp("Interval, până la", h("input", { type: "date", name: "panaLa", value: v.panaLa, "data-k": "ev-panala-" + cheie }))),
+  camp("Numele perioadei", h("input", { type: "text", name: "perioada", value: v.perioada, placeholder: "săptămâna 14", autocomplete: "off", "data-k": "ev-per-" + cheie })),
+  h("div", { class: "doua" },
+    camp("Ora de început", h("input", { type: "time", name: "oraStart", value: v.oraStart, "data-k": "ev-ora1-" + cheie })),
+    camp("Ora de sfârșit", h("input", { type: "time", name: "oraEnd", value: v.oraEnd, "data-k": "ev-ora2-" + cheie }))),
+  camp("Săli", h("input", { type: "text", name: "sali", value: v.sali, placeholder: "C112, C2", autocomplete: "off", "data-k": "ev-sali-" + cheie })),
+  h("label", { class: "optiune" }, h("input", { type: "checkbox", name: "confirmat", checked: v.confirmat, "data-k": "ev-conf-" + cheie }), "Evaluarea e confirmată"),
+  eroare,
+  h("div", { class: "actiuni" },
+    h("button", { type: "submit", class: "btn btn-plin", "data-k": "ev-salveaza-" + cheie }, "Salvează"),
+    buton("Renunță", () => deseneaza(inchide())),
+    !nou && lista && buton("Șterge evaluarea", () => {
+      const poz = lista.indexOf(ev), mat = stare.materii.find(m => m.evaluari === lista);
+      lista.splice(poz, 1); inchide(); schimbat(mat && "sertar-lista-" + mat.id);
+      anunt("Ștearsă: " + ev.nume, () => {
+        const m = mat && stare.materii.find(y => y.id === mat.id);
+        if (m && !m.evaluari.some(y => y.id === ev.id)) m.evaluari.splice(Math.min(poz, m.evaluari.length), 0, ev);
+        return "edit-ev-" + ev.id;
+      });
+    }, { class: "btn btn-simplu btn-sterge" })));
+  return f;
+}
+
+/* ---------- Task-uri în card ---------- */
+function grupTaskuri(m, g) {
+  const vizibile = g.taskuri.filter(vizibil);
+  const gol = !g.taskuri.length ? "" : aspect.filtru === "gata" ? "Încă nimic gata aici." : "Totul e bifat aici.";
+  const textAdauga = g.tip === "capitol" ? (g.taskuri.length ? "Adaugă capitole" : "Adaugă capitolele din curs") : "Adaugă task-uri";
+  return h("div", { class: "grup" },
+    h("div", { class: "grup-cap" }, h("h4", {}, g.nume), h("span", { class: "ajutor" }, [g.descriere, g.taskuri.length && g.taskuri.filter(gata).length + " din " + g.taskuri.length + " gata"].filter(Boolean).join(", "))),
+    vizibile.length ? h("ul", {}, vizibile.map((t, i) => randTask(m, g, t, i, vizibile.length))) : gol && h("p", { class: "gol" }, gol),
+    temp.adauga === g.id ? formularAdauga(g) : buton(textAdauga, () => deschide({ adauga: g.id }, "adauga-text-" + g.id), { "data-k": "adauga-" + g.id }));
+}
+function randTask(m, g, t, i, cate) {
+  if (temp.editTask === t.id) return h("li", { class: "task" }, formularTask(m, g, t));
+  const capitol = t.bife.length === 3, deschis = temp.optiuni === t.id;
+  const etichete = [
+    t.eticheta && h("span", { class: "eticheta" }, t.eticheta),
+    t.greu && h("span", { class: "eticheta eticheta-greu" }, "Greu"),
+    t.fixat && h("span", { class: "eticheta" }, "Fixat în Azi")];
+  const nume = h("span", { class: "task-text" }, t.text);
+  const bifa = (pas, k) => h("input", { type: "checkbox", checked: t.bife[pas], "data-k": k, onchange: e => bifeaza(t, pas, e.target.checked) });
+  return h("li", { class: "task " + (capitol ? "task-capitol" : "task-simplu") + (gata(t) ? " task-gata" : "") },
+    h("div", { class: "task-rand" },
+      capitol ? h("div", { class: "task-nume" }, nume, etichete) : h("label", { class: "task-nume" }, bifa(0, "bifa-" + t.id + "-0"), h("span", {}, nume, etichete)),
+      capitol && h("div", { class: "bife", role: "group", "aria-label": t.text }, PASI.map((p, pas) => h("label", {}, bifa(pas, "bifa-" + t.id + "-" + pas), p))),
+      buton("⋯", () => { temp.optiuni = deschis ? "" : t.id; deseneaza(); }, { class: "btn mai", "data-k": "mai-" + t.id, "aria-expanded": String(deschis), "aria-label": "Opțiuni: " + t.text })),
+    deschis && h("div", { class: "actiuni" },
+      capitol && buton("Greu", () => { t.greu = !t.greu; schimbat(); }, { "data-k": "greu-" + t.id, "aria-pressed": String(t.greu) }),
+      buton("Fixează în Azi", () => { t.fixat = !t.fixat; if (t.fixat) t.amanatPana = ""; schimbat(); }, { "data-k": "fixeaza-" + t.id, "aria-pressed": String(t.fixat) }),
+      buton("Mută sus", () => muta(g, t, -1), { "data-k": "sus-" + t.id, disabled: i === 0 }),
+      buton("Mută jos", () => muta(g, t, 1), { "data-k": "jos-" + t.id, disabled: i === cate - 1 }),
+      buton("Editează", () => deschide({ editTask: t.id, optiuni: "" }, "task-text-" + t.id), { "data-k": "edit-" + t.id }),
+      buton("Șterge", () => stergeTask(g, t), { class: "btn btn-sterge", "data-k": "sterge-" + t.id })));
+}
+function formularTask(m, g, t) {
+  const inchide = () => { temp.editTask = ""; return "mai-" + t.id; };
+  const eroare = h("p", { class: "eroare", role: "alert" });
+  const f = h("form", {
+    class: "formular", "data-form": "task-" + t.id, novalidate: true,
+    onsubmit: e => {
+      e.preventDefault();
+      const c = f.elements, text = c.text.value.trim();
+      if (!text) { eroare.textContent = "Scrie un nume."; c.text.focus(); return; }
+      t.text = text; t.eticheta = c.eticheta.value.trim();
+      const trei = c.tip.value === "3";
+      if (trei && t.bife.length === 1) t.bife = [t.bife[0], t.bife[0], t.bife[0]];
+      if (!trei && t.bife.length === 3) { t.bife = [gata(t)]; t.greu = false; }
+      const nou = c.grup && m.grupuri.find(x => x.id === c.grup.value);
+      if (nou && nou !== g) { g.taskuri.splice(g.taskuri.indexOf(t), 1); nou.taskuri.push(t); }
+      schimbat(inchide());
+    },
+    onkeydown: e => { if (e.key === "Escape") { e.stopPropagation(); deseneaza(inchide()); } }
+  },
+  camp("Nume", h("input", { type: "text", name: "text", value: t.text, autocomplete: "off", "data-k": "task-text-" + t.id })),
+  h("div", { class: "doua" },
+    camp("Bife", h("select", { name: "tip", value: String(t.bife.length), "data-k": "task-tip-" + t.id }, h("option", { value: "3" }, "Trei: teorie, exerciții, recapitulat"), h("option", { value: "1" }, "Una singură"))),
+    m.grupuri.length > 1 && camp("Listă", h("select", { name: "grup", value: g.id, "data-k": "task-grup-" + t.id }, m.grupuri.map(x => h("option", { value: x.id }, x.nume))))),
+  camp("Etichetă, opțional", h("input", { type: "text", name: "eticheta", value: t.eticheta, placeholder: "după parțial", autocomplete: "off", "data-k": "task-et-" + t.id })),
+  eroare,
+  h("div", { class: "actiuni" }, h("button", { type: "submit", class: "btn btn-plin", "data-k": "task-salveaza-" + t.id }, "Salvează"), buton("Renunță", () => deseneaza(inchide()))));
+  return f;
+}
+function formularAdauga(g) {
+  const inchide = () => { temp.adauga = ""; return "adauga-" + g.id; };
+  const eroare = h("p", { class: "eroare", role: "alert" });
+  const f = h("form", {
+    class: "formular", "data-form": "adauga-" + g.id, novalidate: true,
+    onsubmit: e => {
+      e.preventDefault();
+      const c = f.elements, randuri = c.randuri.value.split(/\r?\n/).map(x => x.trim()).filter(Boolean);
+      if (!randuri.length) { eroare.textContent = "Scrie cel puțin un nume."; c.randuri.focus(); return; }
+      for (const text of randuri) g.taskuri.push({ id: idNou(), text, eticheta: "", bife: c.tip.value === "3" ? [false, false, false] : [false], greu: false, fixat: false, amanatPana: "" });
+      if (aspect.filtru === "gata") { aspect.filtru = "toate"; salveazaAspect(); }
+      schimbat(inchide());
+    },
+    onkeydown: e => { if (e.key === "Escape") { e.stopPropagation(); deseneaza(inchide()); } }
+  },
+  camp("Ce adaugi", h("textarea", { name: "randuri", rows: "4", "data-k": "adauga-text-" + g.id }), "Câte unul pe rând. Poți lipi toată lista odată."),
+  camp("Bife", h("select", { name: "tip", value: g.tip === "capitol" ? "3" : "1", "data-k": "adauga-tip-" + g.id }, h("option", { value: "3" }, "Trei: teorie, exerciții, recapitulat"), h("option", { value: "1" }, "Una singură"))),
+  eroare,
+  h("div", { class: "actiuni" }, h("button", { type: "submit", class: "btn btn-plin", "data-k": "adauga-salveaza-" + g.id }, "Adaugă"), buton("Renunță", () => deseneaza(inchide()))));
+  return f;
+}
+
+/* ---------- Notițe, linkuri, evaluare nouă ---------- */
+function notite(m) {
+  const eroare = h("p", { class: "eroare", role: "alert" });
+  const inchide = () => { temp.linkNou = ""; return "link-nou-" + m.id; };
+  const f = temp.linkNou === m.id && h("form", {
+    class: "formular", "data-form": "link-" + m.id, novalidate: true,
+    onsubmit: e => {
+      e.preventDefault();
+      const c = f.elements, brut = c.url.value.trim();
+      const url = sigurUrl(/^[a-z][a-z0-9+.-]*:/i.test(brut) ? brut : "https://" + brut);
+      if (!brut || !url) { eroare.textContent = "Scrie o adresă web, de exemplu https://edu.info.uaic.ro/"; c.url.focus(); return; }
+      m.linkuri.push({ id: idNou(), titlu: c.titlu.value.trim() || brut, url });
+      schimbat(inchide());
+    },
+    onkeydown: e => { if (e.key === "Escape") { e.stopPropagation(); deseneaza(inchide()); } }
+  },
+  camp("Adresă", h("input", { type: "url", name: "url", autocomplete: "off", "data-k": "link-url-" + m.id })),
+  camp("Nume, opțional", h("input", { type: "text", name: "titlu", autocomplete: "off", "data-k": "link-titlu-" + m.id })),
+  eroare,
+  h("div", { class: "actiuni" }, h("button", { type: "submit", class: "btn btn-plin" }, "Adaugă"), buton("Renunță", () => deseneaza(inchide()))));
+
+  return h("div", { class: "notite" },
+    camp("Notițe", h("textarea", { rows: "4", value: m.notite, "data-k": "notite-" + m.id, oninput: e => { m.notite = e.target.value; salveaza(); } })),
+    m.linkuri.length > 0 && h("ul", { class: "linkuri" }, m.linkuri.map(l => h("li", {},
+      h("a", { href: l.url, target: "_blank", rel: "noopener noreferrer" }, l.titlu),
+      buton("Șterge", () => {
+        const poz = m.linkuri.indexOf(l);
+        m.linkuri.splice(poz, 1); schimbat("link-nou-" + m.id);
+        anunt("Șters: " + l.titlu, () => { const x = stare.materii.find(y => y.id === m.id); if (x && !x.linkuri.some(y => y.id === l.id)) x.linkuri.splice(Math.min(poz, x.linkuri.length), 0, l); return "link-sterge-" + l.id; });
+      }, { class: "btn btn-simplu btn-sterge", "data-k": "link-sterge-" + l.id, "aria-label": "Șterge linkul " + l.titlu })))),
+    f || h("div", { class: "actiuni" },
+      buton("Adaugă link", () => deschide({ linkNou: m.id }, "link-url-" + m.id), { "data-k": "link-nou-" + m.id }),
+      buton("Adaugă evaluare", () => deschide({ evalNoua: m.id, editEval: "" }, "ev-nume-noua"), { "data-k": "eval-noua-" + m.id })));
+}
+
+/* ---------- Punctaj ---------- */
+function calculator() {
+  const { probe, praguri } = DATE_INITIALE.punctaj;
+  const rezultat = h("div", { class: "rezultat", "aria-live": "polite" });
+  const campuri = probe.map(p => {
+    const eroare = h("span", { class: "eroare" });
+    const intrare = h("input", {
+      type: "text", inputmode: "decimal", autocomplete: "off", value: stare.puncte[p.id], "data-k": "puncte-" + p.id,
+      oninput: e => { stare.puncte[p.id] = e.target.value; salveaza(); calculeaza(); }
+    });
+    return { p, eroare, intrare };
+  });
+  const rotund = n => Math.round(n * 100) / 100;
+  const nr = n => plural(rotund(n), "punct", "puncte");
+  function calculeaza() {
+    let total = 0, ramas = 0;
+    for (const { p, eroare, intrare } of campuri) {
+      const brut = intrare.value.trim().replace(",", ".");
+      const bun = /^\d+(\.\d+)?$/.test(brut) && Number(brut) <= p.maxim;
+      eroare.textContent = brut && !bun ? "Între 0 și " + p.maxim : "";
+      intrare.setAttribute("aria-invalid", String(!!brut && !bun));
+      if (bun) total += Number(brut); else ramas += p.maxim;
+    }
+    total = rotund(total);
+    const maxim = probe.reduce((s, p) => s + p.maxim, 0);
+    const atins = praguri.filter(x => total >= x.puncte).pop();
+    const urmator = praguri.find(x => total < x.puncte);
+    rezultat.replaceChildren(...[
+      h("p", {}, "Total: " + String(total).replace(".", ",") + " din " + maxim + (atins ? ", nota " + atins.nota : ", sub pragul de trecere")),
+      h("p", { class: "rezultat-principal" }, urmator ? "Mai ai nevoie de " + nr(urmator.puncte - total) + " pentru nota " + urmator.nota + "." : "Ai atins pragul pentru nota " + praguri[praguri.length - 1].nota + "."),
+      urmator && ramas > 0 && h("p", { class: "ajutor" }, "Din probele necompletate poți lua cel mult " + nr(ramas) + "."),
+      h("p", { class: "ajutor" }, "Praguri: " + praguri.map(x => x.puncte + " = " + x.nota).join(", ") + ".")
+    ].filter(Boolean));
+  }
+  calculeaza();
+  return [h("div", { class: "puncte" }, campuri.map(({ p, eroare, intrare }) => h("label", { class: "camp" }, h("span", {}, p.nume + " /" + p.maxim), intrare, eroare))), rezultat];
+}
+
+/* ---------- Restanțe ---------- */
+function deseneazaRestante() {
+  document.getElementById("restante").replaceChildren(sertar("restante", h("h2", { id: "titlu-restante" }, "Restanțe"), restanteInterval(),
+    h("p", { class: "ajutor" }, "Bifează „Particip” și evaluarea intră în numărătoare și în lista de azi."),
+    h("ul", { class: "evaluari" }, stare.restante.slice().sort(dupaData).map(r => h("li", {}, temp.editEval === r.id ? formularEvaluare(r, null)
+      : randEvaluare(r, h("label", { class: "optiune" }, h("input", { type: "checkbox", checked: r.particip, "data-k": "particip-" + r.id, onchange: e => { r.particip = e.target.checked; schimbat(); } }), h("span", {}, "Particip", h("span", { class: "doar-cititor" }, " la " + r.nume)))))))));
+}
+function restanteInterval() {
+  const d = stare.restante.map(r => r.data).filter(Boolean).sort();
+  return d.length ? intervalText(d[0], d[d.length - 1]) : "";
+}
+
+/* ---------- Calendar ---------- */
+function deseneazaCalendar() {
+  const inceput = nrZi(DATE_INITIALE.calendar.deLa), sfarsit = nrZi(DATE_INITIALE.calendar.panaLa), aziNr = nrZi(azi());
+  const toate = materiiVizibile().flatMap(m => m.evaluari.map(ev => ({ ev, cod: m.cod, culoare: m.culoare, tinta: "#m-" + m.id })))
+    .concat(stare.restante.map(r => ({ ev: r, cod: r.cod, culoare: r.culoare, tinta: "#restante", restanta: true })));
+  const saptamani = [];
+  for (let s = inceput; s <= sfarsit; s += 7) {
+    const nume = DATE_INITIALE.saptamani.find(x => x.deLa === isoDinNr(s));
+    const bare = toate.filter(x => !x.ev.data && x.ev.panaLa && nrZi(x.ev.panaLa) >= s && (!x.ev.deLa || nrZi(x.ev.deLa) <= s + 6));
+    let ales = null;
+    const casute = Array.from({ length: 7 }, (_, i) => {
+      const n = s + i, iso = isoDinNr(n), [, l, z] = iso.split("-").map(Number);
+      const ev = toate.filter(x => x.ev.data === iso).sort((a, b) => dupaData(a.ev, b.ev));
+      const deschis = temp.zi === iso && ev.length > 0;
+      if (deschis) ales = { iso, ev };
+      const numar = h("span", { class: "cal-nr" }, z === 1 || n === inceput ? z + " " + LUNI[l - 1].slice(0, 3) : String(z));
+      const continut = [numar, ev.map(x => h("span", { class: "cal-ev" + (x.restanta ? " cal-ev-restanta" : ""), "data-culoare": x.culoare }, x.cod))];
+      return h("li", { class: "cal-zi" + (n < aziNr ? " cal-trecut" : "") + (n === aziNr ? " cal-azi" : ""), "aria-current": n === aziNr ? "date" : null },
+        ev.length ? h("button", {
+          type: "button", class: "cal-casuta", "data-k": "zi-" + iso, "aria-expanded": String(deschis),
+          "aria-label": mare(dataLunga(iso)) + (n === aziNr ? ", azi" : "") + ": " + ev.map(x => x.ev.nume).join(", "),
+          onclick: () => { temp.zi = deschis ? "" : iso; deseneaza(); }
+        }, continut) : h("div", { class: "cal-casuta" }, continut));
+    });
+    saptamani.push(h("div", { class: "cal-sapt" },
+      nume && h("p", { class: "cal-sapt-nume" }, nume.nume),
+      h("ol", { class: "cal-zile" }, casute),
+      bare.length > 0 && h("ul", { class: "cal-bare" }, bare.map(x => {
+        const a = x.ev.deLa ? Math.max(nrZi(x.ev.deLa) - s, 0) : 0, b = Math.min(nrZi(x.ev.panaLa) - s, 6);
+        return h("li", { "data-culoare": x.culoare, style: "grid-column:" + (a + 1) + "/" + (b + 2), title: x.ev.nume + ", " + candText(x.ev) }, x.ev.nume);
+      })),
+      ales && h("div", { class: "cal-detaliu" }, h("strong", {}, mare(dataLunga(ales.iso))), ales.ev.map(x => h("div", {},
+        h("p", { class: "ev-nume" }, cod(x), x.ev.nume, neconfirmat(x.ev)),
+        h("p", {}, [oreText(x.ev), saliText(x.ev), situatie(x.ev).scurt].filter(Boolean).join(". ")),
+        h("a", { href: x.tinta, onclick: () => { if (x.restanta) { aspect.deschise.restante = true; salveazaAspect(); deseneaza(); } } }, x.restanta ? "Vezi restanțele" : "Vezi materia"))))));
+  }
+  document.getElementById("calendar").replaceChildren(
+    h("div", { class: "cal-cap" }, h("h2", { id: "titlu-calendar" }, "Calendar"), DATE_INITIALE.linkuri.map(l => h("a", { href: l.url, target: "_blank", rel: "noopener noreferrer" }, l.titlu))),
+    h("p", { class: "doar-cititor" }, intervalText(DATE_INITIALE.calendar.deLa, DATE_INITIALE.calendar.panaLa)),
+    h("div", { class: "cal-zile cal-antet", "aria-hidden": "true" }, ["L", "Ma", "Mi", "J", "V", "S", "D"].map(z => h("span", {}, z))),
+    h("div", { class: "cal-tabel" }, saptamani),
+    h("p", { class: "cal-legenda" }, "Barele sunt evaluări fără zi stabilită. Conturul punctat înseamnă restanță. Apasă pe o zi pentru oră și săli."));
+}
+
+/* ---------- Anunțuri cu „Anulează” ---------- */
+const anulari = [];
+function anunt(text, anuleaza) {
+  const zona = document.getElementById("anunturi");
+  let ceas = 0;
+  const inchide = () => { clearTimeout(ceas); el.remove(); const i = anulari.indexOf(executa); if (i >= 0) anulari.splice(i, 1); };
+  const porneste = () => { clearTimeout(ceas); ceas = setTimeout(inchide, 10000); };
+  const executa = () => { inchide(); schimbat(anuleaza() || "titlu-azi"); };
+  const el = h("div", { class: "anunt", onpointerenter: () => clearTimeout(ceas), onpointerleave: porneste, onfocusin: () => clearTimeout(ceas), onfocusout: porneste },
+    h("span", {}, text), anuleaza && buton("Anulează", executa));
+  el.inchide = inchide;
+  /* Mesajele simple se înlocuiesc între ele; cele cu „Anulează” rămân, cel mult trei. */
+  if (!anuleaza) [...zona.children].filter(x => x.simplu).forEach(x => x.inchide());
+  el.simplu = !anuleaza;
+  zona.append(el);
+  if (anuleaza) anulari.push(executa);
+  while (zona.children.length > 3) zona.firstElementChild.inchide();
+  porneste();
+}
+/* Ctrl+Z anulează ultima ștergere, dacă nu scrii într-un câmp. */
+document.addEventListener("keydown", e => {
+  if ((e.ctrlKey || e.metaKey) && !e.shiftKey && e.key.toLowerCase() === "z" && anulari.length && !e.target.closest("textarea, input:not([type=checkbox]):not([type=radio]), select")) {
+    e.preventDefault(); anulari[anulari.length - 1]();
+  }
+});
+
+/* ---------- Dialog, export, import ---------- */
+function intreaba(titlu, randuri, textDa) {
+  return new Promise(rezolva => {
+    const d = document.getElementById("dialog");
+    d.replaceChildren(h("h2", { id: "titlu-dialog" }, titlu), ...randuri.map(r => h("p", {}, r)),
+      h("form", { method: "dialog", class: "actiuni" }, h("button", { class: "btn", value: "nu" }, "Renunță"), h("button", { class: "btn btn-plin", value: "da" }, textDa)));
+    d.returnValue = "nu";
+    d.onclose = () => rezolva(d.returnValue === "da");
+    d.showModal();
+  });
+}
+function inlocuieste(noua, mesaj) {
+  const veche = stare;
+  stare = noua;
+  for (const k of Object.keys(temp)) temp[k] = "";
+  schimbat();
+  anunt(mesaj, () => { stare = veche; });
+}
+function rezumat(s) { const n = numara(s.materii); return n.facute + " din " + plural(n.total, "bifă", "bife"); }
+
+document.getElementById("buton-export").addEventListener("click", () => {
+  const continut = JSON.stringify(Object.assign({ exportatLa: new Date().toISOString() }, stare), null, 2);
+  const url = URL.createObjectURL(new Blob([continut], { type: "application/json" }));
+  const a = h("a", { href: url, download: "sesiune-fii-" + azi() + ".json" });
+  document.body.append(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 60000);
+  anunt("Exportat: sesiune-fii-" + azi() + ".json");
+});
+const fisier = document.getElementById("fisier-import");
+document.getElementById("buton-import").addEventListener("click", () => fisier.click());
+fisier.addEventListener("change", async () => {
+  const f = fisier.files[0];
+  if (!f) return;
+  try {
+    let brut;
+    try { brut = JSON.parse(await f.text()); } catch (e) { throw new Error("Fișierul nu conține JSON valid."); }
+    const noua = normalizeaza(brut);
+    const cand = new Date(brut.exportatLa);
+    const da = await intreaba("Înlocuiești datele de aici?", [
+      "În fișier: " + rezumat(noua) + (isNaN(cand) ? "." : ", exportat pe " + ziLuna(isoLocal(cand)) + ", la " + doua(cand.getHours()) + ":" + doua(cand.getMinutes()) + "."),
+      "Pe dispozitivul acesta: " + rezumat(stare) + "."
+    ], "Înlocuiește");
+    if (da) inlocuieste(noua, "Import terminat.");
+  } catch (e) {
+    anunt("Import nereușit. " + e.message + " Datele tale au rămas neschimbate.");
+  } finally { fisier.value = ""; }
+});
+document.getElementById("buton-reia").addEventListener("click", async () => {
+  const da = await intreaba("Reiei datele inițiale?", [
+    "Pierzi bifele, notițele și modificările de pe dispozitivul acesta (" + rezumat(stare) + "). Exportă JSON mai întâi dacă vrei să le păstrezi."
+  ], "Reia datele inițiale");
+  if (da) inlocuieste(stareInitiala(), "Datele inițiale au fost încărcate.");
+});
+
+/* ---------- Temă ---------- */
+const sistemIntunecat = matchMedia("(prefers-color-scheme: dark)");
+function aplicaTema() {
+  const tema = aspect.tema || (sistemIntunecat.matches ? "intunecat" : "luminos");
+  document.documentElement.dataset.tema = tema;
+  document.querySelector('meta[name="theme-color"]').content = tema === "intunecat" ? "#141a25" : "#eff2f6";
+  const b = document.getElementById("buton-tema");
+  b.textContent = tema === "intunecat" ? "Luminos" : "Întunecat";
+  b.setAttribute("aria-label", tema === "intunecat" ? "Treci pe modul luminos" : "Treci pe modul întunecat");
+}
+document.getElementById("buton-tema").addEventListener("click", () => {
+  aspect.tema = document.documentElement.dataset.tema === "intunecat" ? "luminos" : "intunecat";
+  salveazaAspect(); aplicaTema();
+});
+sistemIntunecat.addEventListener("change", aplicaTema);
+
+/* ---------- Pornire ---------- */
+aplicaTema();
+arataProbleme();
+salveaza();
+deseneaza();
+
+/* La miezul nopții sau după ce se termină o evaluare, pagina se actualizează singură. */
+function verificaCeasul() { if (semnatura() !== semnaturaAfisata) deseneaza(); }
+setInterval(verificaCeasul, 20000);
+document.addEventListener("visibilitychange", verificaCeasul);
+window.addEventListener("pageshow", verificaCeasul);
+/* Pagina deschisă în două file: a doua preia ce ai salvat în prima. */
+window.addEventListener("storage", e => {
+  if (e.key !== CHEIE || !e.newValue) return;
+  try { stare = normalizeaza(JSON.parse(e.newValue)); deseneaza(); } catch (err) {}
+});
+</script>
+</body>
+</html>
